@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>College Enquiry Assistant</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="logo">CEA<span>.</span></div>
+
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="#services">Enquiries</a>
+            <a href="#contact">Contact</a>
+        </div>
+    </nav>
+
+
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <div class="badge">SMART COLLEGE ASSISTANT</div>
+
+            <h1>
+                Your College.<br>
+                Your Questions.<br>
+                <span>One Assistant.</span>
+            </h1>
+
+            <p>
+                Get information about admissions, courses,
+                fees and college facilities in one place.
+            </p>
+
+            <a href="#assistant" class="primary-btn">
+                Ask Your Question →
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <section class="services" id="services">
+
+        <h2>What Can We Help You With?</h2>
+
+        <div class="service-grid">
+
+            <div class="service-card">
+                <h3>Admissions</h3>
+                <p>Admission process and eligibility information.</p>
+            </div>
+
+            <div class="service-card">
+                <h3>Courses</h3>
+                <p>Explore courses and academic programmes.</p>
+            </div>
+
+            <div class="service-card">
+                <h3>Fees</h3>
+                <p>Get information about college fees.</p>
+            </div>
+
+            <div class="service-card">
+                <h3>Facilities</h3>
+                <p>Learn about college facilities and services.</p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <section class="assistant-section" id="assistant">
+
+        <div class="assistant-box">
+
+            <div class="badge">ENQUIRY PORTAL</div>
+
+            <h2>How Can We Assist You?</h2>
+
+            <p>Enter your college-related question below.</p>
+
+            <form method="POST">
+
+                <input
+                    type="text"
+                    name="question"
+                    placeholder="Type your question here..."
+                    value="{{ question }}"
+                    required
+                >
+
+                <button type="submit">
+                    Submit Enquiry →
+                </button>
+
+            </form>
+
+            {% if answer %}
+
+            <div class="response">
+                <h3>Assistant Response</h3>
+                <p>{{ answer }}</p>
+            </div>
+
+            {% endif %}
+
+        </div>
+
+    </section>
+
+
+    <footer id="contact">
+        <h3>College Enquiry Assistant</h3>
+        <p>Your digital gateway to college information.</p>
+        <p class="copyright">
+            © 2027 College Enquiry Assistant. All Rights Reserved.
+        </p>
+    </footer>
+
+</body>
+</html>
